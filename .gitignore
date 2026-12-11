@@ -1,0 +1,9 @@
+# Editors
+.idea/
+.vscode/
+*.iml
+
+# Working dirs
+work/
+target/
+out/
