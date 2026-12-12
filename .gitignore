@@ -3,6 +3,9 @@
 .vscode/
 *.iml
 
+# Other
+.mvn/
+
 # Working dirs
 work/
 target/
