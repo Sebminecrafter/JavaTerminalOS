@@ -19,6 +19,7 @@ public class Commands
         commands.put("shutdown", new Shutdown());
         commands.put("clear", new Clear());
         commands.put("echo", new Echo());
+        commands.put("uptime", new Uptime());
         // add aliases
         aliases.put("exit", "shutdown");
         aliases.put("print", "echo");

@@ -1,7 +1,8 @@
 package io.github.sebminecrafter.javaterminalos;
 
-import java.util.Date;
+import java.time.Instant;
 
+import static io.github.sebminecrafter.javaterminalos.Formatters.formatInstant;
 import static io.github.sebminecrafter.javaterminalos.IO.*;
 
 /** Main class that runs the terminal and controls overall flow */
@@ -11,9 +12,11 @@ public class Main
      * and can use %user%, %hostname%, %status%, and %dir% placeholders */
     private static final String PROMPT_FORMAT = "%status% %user%@%hostname% | %dir% > ";
 
+    public static final Instant startTime = Instant.now();
+
     public static Main currentInstance;
     public static boolean running = true;
-    public static Date time = new Date();
+    public static Instant time = Instant.now();
     public static String cwd = null;
     public static String user = null;
     public static String hostname = null;
@@ -33,7 +36,7 @@ public class Main
         println("""
                 JavaTerminalOS
                 (c) Sebminecrafter 2026
-                It is\s""" + formatTime("h:mm a, EEEE, LLLL dd, yyyy."));
+                It is\s""" + formatInstant(time, "h:mm a, EEEE, LLLL dd, yyyy."));
 
         while (running) {
             setGlobals();
@@ -66,7 +69,7 @@ public class Main
         cwd = getPropertyOr("user.dir", "~");
         user = getPropertyOr("user.name", "user");
         hostname = getPropertyOr("java.vm.name", "machine");
-        time = new Date();
+        time = Instant.now();
 
         prompt = "\r" + (
                 PROMPT_FORMAT

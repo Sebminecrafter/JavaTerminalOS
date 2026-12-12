@@ -1,6 +1,5 @@
 package io.github.sebminecrafter.javaterminalos;
 
-import java.text.SimpleDateFormat;
 import java.util.Scanner;
 
 public class IO
@@ -42,11 +41,6 @@ public class IO
     public static String input() {
         Scanner scanner = new Scanner(System.in);
         return scanner.nextLine();
-    }
-
-    public static String formatTime(String format) {
-        return new SimpleDateFormat(format)
-                .format(Main.time);
     }
 
     public static String getPropertyOr(String key, String or) {
