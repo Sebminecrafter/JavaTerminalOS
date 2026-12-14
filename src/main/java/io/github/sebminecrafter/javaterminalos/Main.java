@@ -9,8 +9,7 @@ import static io.github.sebminecrafter.javaterminalos.Formatters.formatInstant;
 import static io.github.sebminecrafter.javaterminalos.IO.*;
 
 /** Main class that runs the terminal and controls overall flow */
-public class Main
-{
+public class Main {
     public static final Instant startTime = Instant.now();
 
     public static Main currentInstance;
@@ -33,7 +32,8 @@ public class Main
     public Main() {
         Properties props = new Properties();
         try (InputStream stream = Main.class.getResourceAsStream("/jtos.properties")) {
-            if (stream != null) props.load(stream);
+            if (stream != null)
+                props.load(stream);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -51,8 +51,12 @@ public class Main
 
         while (running) {
             setGlobals();
-            printAndFlush(prompt);
-            String input = input().strip();
+            String line = input(prompt, commands);
+            if (line == null) {
+                running = false;
+                break;
+            }
+            String input = line.strip();
             prevStatus = commands.execute(input);
         }
     }
@@ -86,13 +90,11 @@ public class Main
         user = getPropertyOr("user.name", "user");
         hostname = getPropertyOr("java.vm.name", "machine");
 
-        prompt = "\r" + (
-                properties.getProperty("prompt")
+        prompt = "\r" + (properties.getProperty("prompt")
                 .replace("%user%", user)
                 .replace("%hostname%", hostname)
                 .replace("%dir%", cwd)
                 .replace("%status%", (prevStatus != 0 ? String.valueOf(prevStatus) : ""))
-                .stripLeading()
-        );
+                .stripLeading());
     }
 }

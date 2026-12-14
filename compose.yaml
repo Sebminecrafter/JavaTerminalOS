@@ -1,0 +1,18 @@
+services:
+  builder:
+    build:
+      context: .
+      dockerfile: build/Dockerfile
+
+    privileged: true
+
+    volumes:
+      - .:/work
+      - live-build-cache:/work/.cache/live-build
+
+    working_dir: /work
+
+    command: bash build/build-iso.sh
+
+volumes:
+  live-build-cache:
