@@ -32,7 +32,7 @@ lb config \
 --cache true \
 --cache-packages true \
 --cache-stages bootstrap \
---bootappend-live "boot=live components init=/sbin/init quiet noplymouth nosplash nomodeset vga=normal loglevel=0 panic=-1"
+--bootappend-live "boot=live components init=/sbin/init noplymouth nosplash nomodeset vga=normal panic=-1"
 
 # ==========================================
 # Bootloader configuration
@@ -139,7 +139,7 @@ apt-get purge -y --allow-remove-essential systemd systemd-sysv plymouth plymouth
 apt-mark manual sudo
 cat > /sbin/init <<'INIT_EOF'
 #!/bin/sh
-exec /usr/bin/java -jar /usr/lib/javaterminalos/javaterminalos-1.0.jar
+exec /usr/bin/java -cp /usr/lib/javaterminalos/terminal.jar io.github.sebminecrafter.javaterminalos.init.Init
 INIT_EOF
 chmod 0755 /sbin/init
 EOF
